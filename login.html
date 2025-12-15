@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Login — MASSIPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/main.css"/>
+  <link rel="stylesheet" href="/assets/login.css"/>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <img src="/assets/logo-atrbpn.png" alt="Logo ATR/BPN"/>
+        <div>
+          <h1>MASSIPA</h1>
+          <p>Login Admin / Operator • Akses internal</p>
+        </div>
+      </div>
+
+      <div class="badge">Catatan: akun dikelola internal. Token login disimpan di sesi perangkat.</div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required/>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required/>
+          <small>Gunakan kredensial yang diberikan oleh Admin.</small>
+        </div>
+
+        <div class="err" id="errBox"></div>
+
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Masuk</button>
+          <a class="btn" href="/">Kembali</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script>
+    // Jika sudah login, langsung ke dashboard
+    if (MASSIPA.getUser() && MASSIPA.getToken()) window.location.href = "/dashboard/";
+    const form = document.getElementById('loginForm');
+    const err = document.getElementById('errBox');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.style.display = "none";
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      try {
+        const data = await MASSIPA.api("/login.php", {
+          method:"POST",
+          body: JSON.stringify({ username, password })
+        });
+        MASSIPA.setAuth({ token: data.token, user: data.user });
+        window.location.href = "/dashboard/";
+      } catch (ex) {
+        err.textContent = ex.message || "Login gagal";
+        err.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

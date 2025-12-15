@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dashboard — MASSIPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/main.css"/>
+  <link rel="stylesheet" href="/dashboard/dashboard.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+  <div class="dash">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img src="/assets/logo-atrbpn.png" alt="Logo ATR/BPN"/>
+        <div>
+          <strong>MASSIPA</strong>
+          <span>Dashboard Internal</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <a href="#overview" data-route="overview" class="active">📊 Ringkasan</a>
+        <a href="#new" data-route="new">➕ Input Kasus</a>
+        <a href="#cases" data-route="cases">🗂️ Daftar Kasus</a>
+        <a href="#accounts" data-route="accounts" id="accountsNav" style="display:none">👤 Akun Operator</a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="small" id="roleHint">—</div>
+        <button class="btn btn-ghost" id="logoutBtn">Keluar</button>
+        <div class="small">PDF wajib • Maks 6 MB • Akses internal</div>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="topbar">
+        <div class="topbar-inner">
+          <div class="search">
+            <input id="q" placeholder="Cari tiket / nama / lokasi…"/>
+          </div>
+          <div class="user-pill">
+            <div>
+              <strong id="userName">—</strong><br/>
+              <span id="userRole">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <section id="view-overview" class="view">
+          <h2 style="margin:0 0 12px">Ringkasan</h2>
+          <div class="grid3">
+            <div class="card"><h3 class="h3">Total Kasus</h3><strong id="kpiTotal" style="font-size:28px">—</strong><p class="note">Aduan + Sengketa + Perkara</p></div>
+            <div class="card"><h3 class="h3">Baru</h3><strong id="kpiNew" style="font-size:28px">—</strong><p class="note">Belum diproses</p></div>
+            <div class="card"><h3 class="h3">Selesai</h3><strong id="kpiDone" style="font-size:28px">—</strong><p class="note">Telah ditindaklanjuti</p></div>
+          </div>
+
+          <div class="grid2" style="margin-top:14px">
+            <div class="card">
+              <h3 class="h3">Kasus per Jenis</h3>
+              <canvas id="chartType" height="140"></canvas>
+              <p class="note">Grafik ringkas berdasarkan jenis kasus.</p>
+            </div>
+            <div class="card">
+              <h3 class="h3">Kasus per Status</h3>
+              <canvas id="chartStatus" height="140"></canvas>
+              <p class="note">Status: Baru • Proses • Selesai</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <h3 class="h3">Kasus Terbaru</h3>
+            <div style="overflow:auto">
+              <table class="table" id="latestTable">
+                <thead><tr><th>Tiket</th><th>Jenis</th><th>Status</th><th>Lokasi</th><th>Tgl</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW CASE -->
+        <section id="view-new" class="view" style="display:none">
+          <h2 style="margin:0 0 12px">Input Kasus</h2>
+          <div class="grid2">
+            <div class="card">
+              <form class="form" id="caseForm">
+                <div class="row">
+                  <div>
+                    <label>Nama Pengadu</label>
+                    <input name="nama" required/>
+                  </div>
+                  <div>
+                    <label>Jenis Permasalahan</label>
+                    <select name="jenisPermasalahan" required>
+                      <option value="">Pilih...</option>
+                      <option value="aduan">Aduan</option>
+                      <option value="sengketa">Sengketa</option>
+                      <option value="perkara">Perkara</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div>
+                    <label>Email / No. Telepon</label>
+                    <input name="kontak" required/>
+                  </div>
+                  <div>
+                    <label>Nomor Hak / Nama Pemilik</label>
+                    <input name="nomorHak" placeholder="Opsional"/>
+                  </div>
+                </div>
+
+                <div>
+                  <label>Lokasi Bidang Tanah</label>
+                  <input name="alamat" placeholder="Desa/Kelurahan, Kecamatan" required/>
+                </div>
+
+                <div class="row">
+                  <div>
+                    <label>Latitude</label>
+                    <input name="lat" id="lat" placeholder="-5.4660" inputmode="decimal"/>
+                  </div>
+                  <div>
+                    <label>Longitude</label>
+                    <input name="lng" id="lng" placeholder="120.0110" inputmode="decimal"/>
+                  </div>
+                </div>
+
+                <div>
+                  <label>Ringkasan Kronologi</label>
+                  <textarea name="ringkasan" required></textarea>
+                </div>
+
+                <div>
+                  <label>Dokumen Pendukung (PDF) — wajib, max 6 MB</label>
+                  <input type="file" id="pdf" name="pdf" accept="application/pdf" required/>
+                  <div class="note">File yang diunggah harus PDF. Sistem akan menolak jika lebih dari 6 MB.</div>
+                </div>
+
+                <div class="actions">
+                  <button class="btn btn-primary" type="submit">Simpan</button>
+                  <button class="btn" type="button" id="resetBtn">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 class="h3">Tentukan Titik di Peta</h3>
+              <div id="map" class="mapbox"></div>
+              <p class="note">
+                Klik peta untuk menempatkan titik. Atau isi koordinat (lat/lng) secara manual — marker akan ikut berpindah.
+              </p>
+              <div class="note" id="mapHint">Tip: gunakan zoom untuk lebih presisi.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CASES -->
+        <section id="view-cases" class="view" style="display:none">
+          <h2 style="margin:0 0 12px">Daftar Kasus</h2>
+          <div class="card">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+              <div class="note">Cari dengan tiket/nama/lokasi dari kolom pencarian atas.</div>
+              <button class="btn" id="refreshBtn">Refresh</button>
+            </div>
+            <div style="overflow:auto;margin-top:10px">
+              <table class="table" id="casesTable">
+                <thead>
+                  <tr>
+                    <th>Tiket</th><th>Jenis</th><th>Nama</th><th>Status</th><th>Lokasi</th><th>Dokumen</th><th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNTS -->
+        <section id="view-accounts" class="view" style="display:none">
+          <h2 style="margin:0 0 12px">Akun Operator</h2>
+          <div class="grid2">
+            <div class="card">
+              <h3 class="h3">Buat Akun Operator</h3>
+              <form class="form" id="userForm">
+                <div class="row">
+                  <div>
+                    <label>Username</label>
+                    <input name="username" required/>
+                  </div>
+                  <div>
+                    <label>Password</label>
+                    <input name="password" type="password" required/>
+                  </div>
+                </div>
+                <div class="note">Akun operator baru bisa langsung login setelah dibuat.</div>
+                <button class="btn btn-primary" type="submit">Buat Operator</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 class="h3">Daftar Akun</h3>
+              <div style="overflow:auto">
+                <table class="table" id="usersTable">
+                  <thead><tr><th>Username</th><th>Role</th><th>Dibuat</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="note">Untuk keamanan, penghapusan akun dapat ditambahkan di versi berikutnya sesuai SOP.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/dashboard/dashboard.js"></script>
+</body>
+</html>

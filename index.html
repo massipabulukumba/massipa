@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>MASSIPA — Kantor Pertanahan Kabupaten Bulukumba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/main.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#beranda" aria-label="MASSIPA">
+        <img src="/assets/logo-atrbpn.png" alt="Logo ATR/BPN"/>
+        <div class="brand-title">
+          <strong>MASSIPA</strong>
+          <span>Kantor Pertanahan Kab. Bulukumba</span>
+        </div>
+      </a>
+
+      <nav class="navlinks" aria-label="Navigasi">
+        <a href="#beranda">Beranda</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="/login.html">Login</a>
+        <a class="btn btn-primary" href="/login.html">Masuk Dashboard</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="container mobile-menu" id="mobileMenu">
+      <a href="#beranda">Beranda</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#kontak">Kontak</a>
+      <a href="/login.html">Login</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Sistem Internal • Pengaduan, Sengketa, Perkara • Spasial</span>
+          <h1>Manajemen Aduan & Sengketa Berbasis Peta Tematik untuk Layanan Pertanahan</h1>
+          <p>
+            MASSIPA membantu Admin/Operator menginventarisasi aduan, sengketa, dan perkara
+            melalui pencatatan terstruktur, unggah dokumen PDF, dan penentuan lokasi bidang tanah di peta
+            untuk mendukung verifikasi & tindak lanjut.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn btn-primary" href="/login.html">Login Sistem</a>
+            <a class="btn" href="#cara-kerja">Lihat Alur Kerja</a>
+          </div>
+
+          <div class="kpis" aria-label="Ringkasan">
+            <div class="kpi"><strong>Terstruktur</strong><span>Form, status, dan histori</span></div>
+            <div class="kpi"><strong>Spasial</strong><span>Koordinat sinkron dengan peta</span></div>
+            <div class="kpi"><strong>Dokumen</strong><span>Upload PDF max 6 MB</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Ringkasan program">
+          <h3>Fokus Aksi Perubahan</h3>
+          <p style="margin:0;color:#334155;line-height:1.6">
+            Optimalisasi pengelolaan pengaduan, sengketa, dan perkara pertanahan melalui penyajian peta tematik
+            bidang tanah terindikasi sengketa/perkara untuk mendukung pengawasan layanan yang <em>clean and clear</em>.
+          </p>
+          <div style="margin-top:14px; display:grid; gap:10px">
+            <div class="card">
+              <h3>Transparan & Tertib Data</h3>
+              <p>Data inventarisasi + dokumen pendukung terpusat untuk memudahkan penertiban dan pelacakan.</p>
+            </div>
+            <div class="card">
+              <h3>Pemetaan untuk Tindak Lanjut</h3>
+              <p>Plot titik kasus di peta untuk mendukung validasi, mediasi, dan penentuan tindak lanjut.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="cara-kerja">
+      <div class="container">
+        <h2>Cara Kerja</h2>
+        <p class="lead">Alur ringkas dari input data, validasi, pemetaan, hingga tindak lanjut.</p>
+
+        <div class="grid-3">
+          <div class="card step">
+            <div class="num">1</div>
+            <div>
+              <h3>Input Kasus</h3>
+              <p>Admin/Operator mengisi identitas, objek bidang tanah, ringkasan kronologi, koordinat, dan upload PDF.</p>
+            </div>
+          </div>
+          <div class="card step">
+            <div class="num">2</div>
+            <div>
+              <h3>Verifikasi & Pemetaan</h3>
+              <p>Koordinat sinkron dengan peta untuk memastikan lokasi akurat, lalu status dapat diperbarui sesuai progres.</p>
+            </div>
+          </div>
+          <div class="card step">
+            <div class="num">3</div>
+            <div>
+              <h3>Monitoring Dashboard</h3>
+              <p>Dashboard menampilkan grafik, ringkasan, dan daftar kasus untuk mendukung pengambilan keputusan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="container">
+        <h2>Fitur Utama</h2>
+        <p class="lead">Desain minimalis, cepat, dan fokus pada kebutuhan kerja harian.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Role-based Access</h3>
+            <p>Admin dapat membuat akun operator, dan hanya Admin yang dapat menghapus data perkara.</p>
+          </div>
+          <div class="card">
+            <h3>Upload PDF Wajib</h3>
+            <p>Dokumen pendukung wajib PDF, ukuran maksimal 6 MB untuk menjaga keteraturan arsip.</p>
+          </div>
+          <div class="card">
+            <h3>Peta Interaktif</h3>
+            <p>Klik peta untuk menentukan titik atau isi koordinat manual — keduanya saling sinkron otomatis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="container">
+        <h2>Kontak</h2>
+        <div class="card">
+          <p style="margin:0 0 6px"><strong>Kantor Pertanahan Kabupaten Bulukumba</strong></p>
+          <p style="margin:0;color:#334155;line-height:1.7">
+            Jl. Durian, Loka, Kec. Ujung Bulu, Kabupaten Bulukumba, Sulawesi Selatan 92511<br/>
+            Email: <a href="mailto:massipabulukumba@gmail.com">massipabulukumba@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© <span id="year"></span> MASSIPA — Sistem internal pengelolaan pengaduan, sengketa, dan perkara.</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const t=document.getElementById('mobileToggle');
+    const m=document.getElementById('mobileMenu');
+    t?.addEventListener('click', ()=> m.classList.toggle('show'));
+  </script>
+</body>
+</html>
